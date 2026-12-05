@@ -1,0 +1,57 @@
+CONFIGURAÇÃO MULTIAGENTES — SQL DETECTIVE
+
+Destino: projeto local no Codex. Este pacote configura o trabalho dos agentes;
+não contém implementação do produto nem iniciou agentes em execução.
+
+INSTALAÇÃO
+
+Copie AGENTS.md e a pasta .codex deste pacote para a raiz do projeto SQL Detective.
+Se o projeto já tiver esses arquivos, mescle as instruções e a seção [agents]
+preservando a configuração existente; não substitua o arquivo inteiro.
+Abra um novo chat no projeto para carregar e conferir a configuração.
+Não foi alterada nenhuma configuração global do Codex.
+
+USO
+
+Para começar pela discussão, envie no chat principal:
+
+"Você é o arquiteto do SQL Detective e meu interlocutor. Vamos discutir a ideia,
+os usuários, os requisitos e o MVP, sem implementar o produto. Siga AGENTS.md e
+docs/padrao-documentacao.md. Delegue o registro autorizado ao programador."
+
+Quando quiser implementar um plano definido, envie:
+
+"Execute o plano definido usando o programador para implementar e o revisor para
+revisar independentemente. Devolva os achados ao programador e faça nova revisão
+após as correções. O arquiteto deve resolver mudanças de arquitetura sem escrever
+código. Ao final, apresente o resultado e o veredito do revisor."
+
+FLUXO
+
+Usuário e arquiteto discutem -> plano -> programador implementa -> revisor verifica.
+Se precisar corrigir: programador corrige -> revisor verifica novamente.
+O chat principal é o arquiteto e coordena programador e revisor.
+O programador registra as decisões e mantém a documentação; o revisor verifica
+independentemente o estado entregue. O arquiteto não edita arquivos nem código.
+
+DOCUMENTAÇÃO
+
+Comece por docs/README.md e docs/padrao-documentacao.md. Toda definição ou
+alteração deve atualizar a documentação afetada antes de encerrar a entrega.
+O padrão combina Docs as Code, arc42 adaptado, C4, ADRs no estilo MADR e diagramas
+Mermaid quando úteis. Propostas e hipóteses não são decisões aprovadas.
+A atualização documental não autoriza implementar o produto.
+
+LIMITES DA CONFIGURAÇÃO
+
+Os papéis são definidos por instruções. Elas não criam um bloqueio técnico de
+escrita por agente: subagentes herdam as permissões da sessão principal.
+O revisor aprova a entrega técnica; essa aprovação não publica nem integra código.
+Nenhum modelo foi fixado: os agentes herdam o modelo e o raciocínio da sessão.
+O limite configurado é de três subagentes simultâneos, além do chat principal.
+A descoberta dos arquivos deve ser conferida no projeto; uma sessão já aberta
+pode não refletir arquivos adicionados depois de seu início.
+
+REFERÊNCIA OFICIAL
+
+https://learn.chatgpt.com/docs/agent-configuration/subagents.md

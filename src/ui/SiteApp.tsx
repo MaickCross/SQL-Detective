@@ -1,0 +1,11 @@
+import {useEffect,useState} from 'react';
+import GameApp from './App';
+import Home from '../pages/Home';
+import Cases from '../pages/Cases';
+import Academy from '../pages/Academy';
+import './styles.css';
+import './site.css';
+function readRoute(){const parts=window.location.hash.slice(1).split('/');return {page:['casos','aprender','investigacao'].includes(parts[0])?parts[0]:'inicio',lesson:parts[1]||'introducao'};}
+export default function SiteApp(){const [route,setRoute]=useState(readRoute);const [gameVisited,setGameVisited]=useState(()=>readRoute().page==='investigacao');const [launch,setLaunch]=useState<{guided:boolean;token:number}>();useEffect(()=>{const handle=()=>{const next=readRoute();if(next.page==='investigacao')setGameVisited(true);setRoute(next);window.scrollTo({top:0,behavior:'instant'});};window.addEventListener('hashchange',handle);return()=>window.removeEventListener('hashchange',handle);},[]);function start(guided:boolean){setLaunch({guided,token:Date.now()});window.location.hash='investigacao';}
+ return <div className="site-root"><a className="site-skip" href="#page-content" onClick={e=>{e.preventDefault();document.getElementById('page-content')?.focus();document.getElementById('page-content')?.scrollIntoView({block:'start'});}}>Pular para o conteúdo</a><header className="site-header"><a className="site-brand" href="#inicio"><span className="site-logo"><img src="/assets/detetive-logo.png" alt=""/></span><span>SQL Detective</span></a><nav aria-label="Navegação principal">{[['inicio','Início'],['casos','Casos'],['aprender','Aprender SQL']].map(([page,label])=><a key={page} href={page==='aprender'?'#aprender/introducao':'#'+page} aria-current={route.page===page?'page':undefined}>{label}</a>)}</nav></header><div id="page-content" tabIndex={-1}>{route.page==='inicio'&&<Home/>}{route.page==='casos'&&<Cases onStart={start}/>}<div hidden={route.page!=='aprender'} inert={route.page!=='aprender'}><Academy lessonId={route.lesson} active={route.page==='aprender'}/></div>{gameVisited&&<div hidden={route.page!=='investigacao'} inert={route.page!=='investigacao'} className="investigation-host"><GameApp active={route.page==='investigacao'} launch={launch}/></div>}</div></div>;
+}

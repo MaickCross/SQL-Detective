@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'./tests',testMatch:['browser.spec.ts','learning-browser.spec.ts','shell-browser.spec.ts'],timeout:40000,workers:1,reporter:'list',use:{baseURL:process.env.QA_BASE_URL??'http://127.0.0.1:5173',viewport:{width:1600,height:1000},launchOptions:{executablePath:process.env.EDGE_PATH??'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'},trace:'retain-on-failure'}});
